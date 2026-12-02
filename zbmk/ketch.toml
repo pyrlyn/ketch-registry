@@ -1,0 +1,24 @@
+# zbmk as a ketch package.
+#
+# Inference from github:pyrlyn/zbmk already picks the
+# `zbmk-v<version>-{os}-{arch}` archives the release workflow publishes
+# (`zbmk-v0.1.0-macos-aarch64.tar.gz`, `zbmk-v0.1.0-linux-x86_64.tar.gz`,
+# `zbmk-v0.1.0-windows-x86_64.zip`). This file is what `ketch install zbmk`
+# and `ketch info zbmk` resolve through the default registry.
+# Schema: pyrlyn/ketch docs/MANIFESTS.md.
+
+name = "zbmk"
+source = "github:pyrlyn/zbmk"
+description = "Benchmark framework for any CLI"
+homepage = "https://github.com/pyrlyn/zbmk"
+
+# The glob matches `zbmk` (Unix) and `zbmk.exe` (Windows).
+bin = [{ path = "zbmk*", name = "zbmk" }]
+
+[asset]
+include = [
+  "*-macos-aarch64.tar.gz",
+  "*-linux-x86_64.tar.gz",
+  "*-windows-x86_64.zip",
+]
+exclude = ["*.sha256", "SHA256SUMS"]
