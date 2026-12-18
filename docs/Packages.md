@@ -52,9 +52,10 @@ in the ketch repository.
 
 ## mailune
 
-- `kind = "app"`. The payload is the `Mailune.app` bundle inside the aarch64 DMG.
-- macOS arm64 only: the include glob is `*aarch64*.dmg`, `[asset.target]` maps `macos-aarch64` to
-  the same glob, and `*x86_64*`, `*intel*` and `*.sha256` are excluded.
+- `kind = "app"`. The payload is the `Mailune.app` bundle inside the DMG, which the release
+  attaches as `Mailune-<version>.dmg` with no architecture in its name.
+- macOS arm64 only: the include glob is `*.dmg`, `[asset.target]` maps `macos-aarch64` to the
+  same glob, and `*x86_64*`, `*intel*` and `*.sha256` are excluded.
 
 ## ripgrep
 
