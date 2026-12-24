@@ -1,0 +1,31 @@
+---
+title: ketch-registry documentation
+tags:
+  - ketch-registry
+  - moc
+---
+
+# ketch-registry documentation
+
+Map of the notes in this vault. The repository root is the vault; notes live in `docs/`.
+
+> [!note]
+> `docs/` and `.obsidian/` are not packages. ketch treats a top-level folder as a package only
+> when it contains a `ketch.toml`, and neither folder has one.
+
+## Understand
+
+- [[Overview]]: what the registry is, how ketch reads it and what state it is in.
+- [[Packages]]: every package folder, its source and what its manifest sets.
+
+## Work with it
+
+- [[Usage]]: using the registry, adding a package, trying and validating an entry.
+
+## Root files
+
+- [README](../README.md): the registry layout and the contribution steps.
+- [AGENTS.md](../AGENTS.md): rules for working in this repository.
+- [plan.md](../plan.md), [todo.md](../todo.md), [done.md](../done.md): open and finished tasks.
+- [roadmap.md](../roadmap.md) and [ideas.md](../ideas.md): approved and unapproved future work.
+- [toolchain.md](../toolchain.md): the programs this repository needs.
