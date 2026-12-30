@@ -1,4 +1,4 @@
-# ketch-registry
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg"><img src="assets/logo.svg" width="32" height="32" align="absmiddle" alt=""></picture> ketch-registry</h1>
 
 The default package registry for [ketch](https://github.com/pyrlyn/ketch). The default repository name in ketch is `pyrlyn/ketch-registry` (`ketch-core` `REGISTRY_REPO`, overridable with `KETCH_REGISTRY`).
 
