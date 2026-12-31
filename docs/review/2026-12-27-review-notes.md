@@ -30,6 +30,8 @@ Several files read as if a find-and-replace turned project names into descriptio
 
 Suggest restoring the real names; the README and `zbmk/ketch.toml` still have them.
 
+Fixed after the review (issue #37).
+
 ## Entries
 
 - `mailune/ketch.toml`: `pyrlyn/mailune` is private (the Homebrew cask is disabled for that reason), so
