@@ -17,6 +17,7 @@ Map of the notes in this vault. The repository root is the vault; notes live in 
 
 - [[Overview]]: what the registry is, how ketch reads it and what state it is in.
 - [[Packages]]: every package folder, its source and what its manifest sets.
+- [[remaining-work|Remaining work]]: what is still open, by priority.
 
 ## Work with it
 
