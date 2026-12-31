@@ -16,6 +16,7 @@ ketch-registry/
 Send a pull request adding `<name>/ketch.toml`:
 
 ```toml
+#:schema https://raw.githubusercontent.com/pyrlyn/ketch/main/ketch-core/fixtures/rust/manifest.schema.json
 source      = "github:BurntSushi/ripgrep"
 description = "Recursively search directories for a regex pattern"
 homepage    = "https://github.com/BurntSushi/ripgrep"
@@ -23,7 +24,7 @@ bin         = [{ name = "rg" }]
 provides    = ["rg"]
 ```
 
-`source` is the only required field. `name` may be given, but it must equal the folder name.
+`source` is the only required field. `name` may be given, but it must equal the folder name. The `#:schema` line lets an editor complete and check the keys.
 
 Most projects need no entry at all — ketch infers everything it needs from `owner/repo`. Add one when inference gets it wrong: an unusually named release asset, a binary worth linking under a different name, an `.app` bundle, or a short alias worth remembering.
 

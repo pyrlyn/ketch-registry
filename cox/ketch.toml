@@ -1,18 +1,27 @@
-# The coding agent as a package manager package.
+#:schema https://raw.githubusercontent.com/pyrlyn/ketch/main/ketch-core/fixtures/rust/manifest.schema.json
+# cox as a ketch package.
 #
-# Inference from github:pyrlyn/cox already picks the `cox-<target>.tar.xz`
-# assets scripts/package.sh publishes; this file is what `the package manager push` sends
-# to the registry (pyrlyn/pkgmgr-registry, folder `the coding agent/`) and what docs /
-# `the package manager info` show. Schema: pyrlyn/ketch docs/MANIFESTS.md.
+# This file is what `ketch registry push` sends to the registry (pyrlyn/ketch-registry,
+# folder `cox/`) and what `ketch info cox` shows.
+# Schema: pyrlyn/ketch ketch-core/fixtures/rust/MANIFESTS.md.
 
 name = "cox"
 source = "github:pyrlyn/cox"
 description = "Modular terminal coding agent"
 homepage = "https://github.com/pyrlyn/cox"
 
-# Prefer the platform .tar.xz archives the release workflow publishes; skip
-# the per-archive .sha256 sidecars and the aggregate SHA256SUMS so scoring
-# cannot pick those by mistake.
+# cox has no published release yet, so these globs have not met a real one.
 [asset]
 include = ["*-apple-darwin.tar.xz", "*-linux-gnu.tar.xz"]
-exclude = ["*.sha256", "SHA256SUMS"]
+# The same list in every entry with an [asset] table: installers, updaters, formulas, metadata,
+# checksum files and the source tarball.
+exclude = [
+  "*-installer.*",
+  "*-update*",
+  "*.rb",
+  "*.json",
+  "*.sha256",
+  "SHA256SUMS",
+  "sha256.sum",
+  "source.tar.gz",
+]

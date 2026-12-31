@@ -34,6 +34,7 @@ an entry is written.
 | `bin` | `ripgrep`, `rtok`, `runa`, `zbmk` | Which executable in the payload is linked, and under which name. |
 | `provides` | `ripgrep`, `swarfr` | Extra names that resolve to the package. |
 | `kind` | `mailune` | Set to `"app"` for an application bundle. |
+| `extra_paths` | `ripgrep` | Completions and man pages to link beside the binary. |
 | `[asset]` `include` / `exclude` | `cox`, `mailune`, `rtok`, `runa`, `swarfr`, `zbmk` | Globs that select or rule out release assets. |
 | `[asset.target]` | `mailune` | An asset glob for one named target. |
 
@@ -41,10 +42,29 @@ The full schema is
 [MANIFESTS.md](https://github.com/pyrlyn/ketch/blob/main/ketch-core/fixtures/rust/MANIFESTS.md)
 in the ketch repository.
 
+Every manifest starts with a `#:schema` comment that points an editor at ketch's JSON Schema.
+
+## Common exclude list
+
+Every entry with an `[asset]` table excludes the same files, so a file that is not an archive is never
+picked as the payload:
+
+| Glob | What it is |
+| --- | --- |
+| `*-installer.*` | Shell and PowerShell installers |
+| `*-update*` | Self-updaters |
+| `*.rb` | Homebrew formulas |
+| `*.json` | Release metadata such as `dist-manifest.json` |
+| `*.sha256` | The checksum of one asset |
+| `SHA256SUMS`, `sha256.sum` | The checksums of all assets. cargo-dist writes `sha256.sum`; the other release workflows write `SHA256SUMS`. |
+| `source.tar.gz` | The source archive |
+
+`runa` and `mailune` put their own globs before the list.
+
 ## cox
 
 - Selects the `*-apple-darwin.tar.xz` and `*-linux-gnu.tar.xz` archives.
-- Excludes `*.sha256` and `SHA256SUMS`, so a checksum file is never picked as the payload.
+- cox has no published release yet, so the globs have not been checked against one.
 
 ## ketch
 
@@ -55,12 +75,14 @@ in the ketch repository.
 - `kind = "app"`. The payload is the `Mailune.app` bundle inside the DMG, which the release
   attaches as `Mailune-<version>.dmg` with no architecture in its name.
 - macOS arm64 only: the include glob is `*.dmg`, `[asset.target]` maps `macos-aarch64` to the
-  same glob, and `*x86_64*`, `*intel*` and `*.sha256` are excluded.
+  same glob, and `*x86_64*` and `*intel*` are excluded besides the common list.
 
 ## ripgrep
 
 - Links the binary `rg` and provides the name `rg`.
-- The only entry without a `name` key and without asset globs. It is the example the README uses.
+- Links the bash, zsh, fish and PowerShell completions and the man page `rg.1`.
+- The only entry without a `name` key and without asset globs. The
+  README example is this entry without the completions.
 
 ## rtok
 
@@ -68,15 +90,14 @@ in the ketch repository.
   comment gives the reason: the release archive also ships a `plugins/` folder whose scripts would
   otherwise be discovered as binaries on Windows.
 - Selects `*-macosArm64.tar.gz` and `*-linuxX64.tar.gz`.
-- Excludes `*-update*`, `source.tar.gz`, `SHA256SUMS` and `*.sha256`.
 
 ## runa
 
 - `bin` uses the path glob `runa*` and the name `runa`, which matches `runa` and `runa.exe`.
 - Selects the portable CPU archives: `*-apple-darwin.tar.xz`, `*-linux-gnu.tar.xz` and
   `*-pc-windows-msvc.zip`.
-- Excludes the GPU variants (`*-metal.tar.xz`, `*-vulkan.tar.xz`, `*-cuda.tar.xz`), installers
-  (`*-installer.*`), `*.rb`, `*.json`, `*.sha256` and `source.tar.gz`.
+- Excludes the GPU variants (`*-metal.tar.xz`, `*-vulkan.tar.xz`, `*-cuda.tar.xz`) besides the
+  common list.
 
 > [!warning]
 > [plan.md](../plan.md) task T2 records that these globs have not been checked against a published
@@ -87,7 +108,6 @@ in the ketch repository.
 - The source is `github:listepo/swarfr`, outside the pyrlyn organization.
 - Provides the name `dunnage`, the project's name before v0.1.0.
 - Selects `*-apple-darwin.tar.xz`, `*-linux-gnu.tar.xz` and `*-pc-windows-msvc.zip`.
-- Excludes `*-update*`, `*.sha256` and `source.tar.gz`.
 
 > [!warning]
 > The entry has no `bin` key. [plan.md](../plan.md) task T1 records that the installed command is
@@ -97,4 +117,3 @@ in the ketch repository.
 
 - `bin` uses the path glob `zbmk*` and the name `zbmk`, which matches `zbmk` and `zbmk.exe`.
 - Selects `*-macos-aarch64.tar.gz`, `*-linux-x86_64.tar.gz` and `*-windows-x86_64.zip`.
-- Excludes `*.sha256` and `SHA256SUMS`.
