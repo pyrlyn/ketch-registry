@@ -6,13 +6,8 @@ Default package registry for the package manager: every top-level folder is a pa
 
 | # | Status | Priority | Complexity | Readiness | Agent |
 | --- | --- | --- | --- | --- | --- |
-| T1 | todo | P1 | 1 | 0% | |
 | T2 | todo | P2 | 2 | 0% | |
 | T7 | todo | P3 | 3 | 0% | |
-
-### T1. swarfr installs the wrong command name
-
-`swarfr/ketch.toml` has no `bin` entry, but the v0.1.0 release ships a single executable named `dunnage` (crate was renamed to swarfr only after the tag). The package manager does not rename it (`dunnage` carries no build metadata), so `cargo install --git https://github.com/pyrlyn/swarfr` links `~/.pkgmgr/bin/dunnage` and `swarfr` never reaches PATH. Done means: either the manifest pins an explicit `bin` entry covering the rename transition, or the first `swarfr`-named release is cut and verified with `the package manager info swarfr`.
 
 ### T2. runa entry points at a repo with zero releases
 

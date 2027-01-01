@@ -110,9 +110,9 @@ picked as the payload:
 - Provides the name `dunnage`, the project's name before v0.1.0.
 - Selects `*-apple-darwin.tar.xz`, `*-linux-gnu.tar.xz` and `*-pc-windows-msvc.zip`.
 
-> [!warning]
-> The entry has no `bin` key. [plan.md](../plan.md) task T1 records that the installed command is
-> named `dunnage`, not `swarfr`.
+> [!note]
+> The entry has no `bin` key and needs none: from v0.1.1 on, the archives hold one executable, named
+> `swarfr`. The v0.1.0 archives hold `dunnage`, so `ketch install swarfr@0.1.0` links that name.
 
 ## zbmk
 

@@ -1,3 +1,2 @@
-- T1. swarfr installs the wrong command name
 - T2. runa entry points at a repo with zero releases
 - T7. Sign releases and pin `[trust]` per manifest
