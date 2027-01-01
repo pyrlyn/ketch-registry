@@ -89,7 +89,8 @@ picked as the payload:
 - `bin` uses the path glob `rtok*` and the name `rtok`, so only the CLI is linked. The manifest
   comment gives the reason: the release archive also ships a `plugins/` folder whose scripts would
   otherwise be discovered as binaries on Windows.
-- Selects `*-macosArm64.tar.gz` and `*-linuxX64.tar.gz`.
+- Selects `*-macosArm64.tar.gz`, `*-linuxX64.tar.gz` and `*-mingwX64.tar.gz`, the Windows x64
+  archive. Windows on arm64 finds no asset, because ketch does not use an x64 build there.
 
 ## runa
 
