@@ -61,6 +61,42 @@ picked as the payload:
 
 `runa` and `mailune` put their own globs before the list.
 
+## Trust policies
+
+No entry has a `[trust]` table yet, so an install checks the checksum of a download and not who
+published it. Do not add one before both halves exist:
+
+- **ketch** reads the table but cannot verify signatures so far (its task
+  [T14](https://github.com/pyrlyn/ketch/blob/main/plan/T14/task.md)). v0.0.4 refuses to install a
+  package whose policy has the default `mode = "require"`, and only warns with `mode = "warn"`.
+- **The release** has to carry the signature as an asset next to the archives. A release without it
+  fails the install once ketch verifies.
+
+The policy planned for the packages that GitHub Actions releases, here for `rtok`:
+
+```toml
+[trust]
+verifier = "sigstore"
+issuer = "https://token.actions.githubusercontent.com"
+repository = "pyrlyn/rtok"
+signed = "SHA256SUMS"
+```
+
+`signed` lets one signature cover every archive: the signed file is the checksum list, and its
+signature is the asset `SHA256SUMS.sigstore.json`. `repository` and not `identity`, because the
+identity holds the release tag and would change with every version.
+
+| Entry | `repository` | `signed` | The release lacks |
+| --- | --- | --- | --- |
+| `ketch`, `rtok`, `zbmk` | `pyrlyn/<name>` | `SHA256SUMS` | The signature. Each release workflow already writes the list. |
+| `swarfr` | `listepo/swarfr` | `sha256.sum` | The signature. cargo-dist writes the list. |
+| `cox`, `runa` | `pyrlyn/<name>` | Open | A release workflow. |
+| `mailune` | `pyrlyn/mailune` | Open | Not checked. |
+| `ripgrep` | | | Not checked. It is not our release, so the policy can only follow what it publishes. |
+
+The keys are described in
+[MANIFESTS.md](https://github.com/pyrlyn/ketch/blob/main/ketch-core/fixtures/rust/MANIFESTS.md#trust).
+
 ## cox
 
 - Selects the `*-apple-darwin.tar.xz` and `*-linux-gnu.tar.xz` archives.
