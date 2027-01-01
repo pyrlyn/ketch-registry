@@ -51,8 +51,7 @@ and
 - The repository has no CI workflow, no schema file and no checker script. Entries are validated
   with ketch itself, before a pull request is opened.
 - Known problems with individual entries are tracked as tasks in [plan.md](../plan.md), for
-  example the command name the `swarfr` entry installs and the `runa` entry whose asset globs
-  have not run against a published release.
+  example the `runa` entry whose asset globs have not run against a published release.
 
 ## Related projects
 
