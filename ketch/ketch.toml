@@ -1,10 +1,12 @@
-# The package manager, as a package manager package.
+#:schema https://raw.githubusercontent.com/pyrlyn/ketch/main/ketch-core/fixtures/rust/manifest.schema.json
+# ketch as a ketch package.
 #
-# This is the file `the package manager push` sends to the registry (pyrlyn/pkgmgr-registry,
-# folder `the package manager/`), and what `the package manager self install` resolves through once it is
-# there. It must stay in step with the entry in src/builtin.toml, which serves
+# This is the file `ketch registry push` sends to the registry (pyrlyn/ketch-registry,
+# folder `ketch/`), and what `ketch self install` resolves through once it is
+# there. It must stay in step with the `ketch` entry of `BUILTIN_TOML` in
+# ketch-core/src/commonMain/kotlin/ketch/core/manifest/Registry.kt, which serves
 # the same purpose for a machine that has not fetched the registry yet.
-# Schema: docs/MANIFESTS.md.
+# Schema: pyrlyn/ketch ketch-core/fixtures/rust/MANIFESTS.md.
 
 name = "ketch"
 source = "github:pyrlyn/ketch"

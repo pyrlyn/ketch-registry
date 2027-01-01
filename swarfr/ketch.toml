@@ -1,25 +1,35 @@
-# swarfr as a package manager package.
+#:schema https://raw.githubusercontent.com/pyrlyn/ketch/main/ketch-core/fixtures/rust/manifest.schema.json
+# swarfr as a ketch package.
 #
 # Inference from github:listepo/swarfr already works; this file is what
-# `the package manager push` sends to the registry and what docs / `the package manager info` show.
-# Schema: pyrlyn/ketch docs/MANIFESTS.md.
+# `ketch registry push` sends to the registry and what docs / `ketch info swarfr` show.
+# Schema: pyrlyn/ketch ketch-core/fixtures/rust/MANIFESTS.md.
 
 name = "swarfr"
 source = "github:listepo/swarfr"
 description = "Shrink Cargo target directories without slowing builds"
 homepage = "https://github.com/listepo/swarfr"
 
-# The project was called dunnage until v0.1.0. Keep that name resolving so
-# `the package manager install dunnage` and scripts written before the rename still work.
+# The project was called dunnage up to v0.1.0. Keep that name resolving so
+# `ketch install dunnage` and scripts written before the rename still work.
 provides = ["dunnage"]
 
-# Prefer platform archives dist publishes; skip self-updater sidecars, the
-# installer script, the Homebrew formula and the source tarball so scoring
-# cannot pick those by mistake.
+# Prefer the platform archives dist publishes.
 [asset]
 include = [
   "*-apple-darwin.tar.xz",
   "*-linux-gnu.tar.xz",
   "*-pc-windows-msvc.zip",
 ]
-exclude = ["*-update*", "*.sha256", "source.tar.gz"]
+# The same list in every entry with an [asset] table: installers, updaters, formulas, metadata,
+# checksum files and the source tarball.
+exclude = [
+  "*-installer.*",
+  "*-update*",
+  "*.rb",
+  "*.json",
+  "*.sha256",
+  "SHA256SUMS",
+  "sha256.sum",
+  "source.tar.gz",
+]

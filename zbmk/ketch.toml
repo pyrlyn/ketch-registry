@@ -1,3 +1,4 @@
+#:schema https://raw.githubusercontent.com/pyrlyn/ketch/main/ketch-core/fixtures/rust/manifest.schema.json
 # zbmk as a ketch package.
 #
 # Inference from github:pyrlyn/zbmk already picks the
@@ -5,7 +6,7 @@
 # (`zbmk-v0.1.0-macos-aarch64.tar.gz`, `zbmk-v0.1.0-linux-x86_64.tar.gz`,
 # `zbmk-v0.1.0-windows-x86_64.zip`). This file is what `ketch install zbmk`
 # and `ketch info zbmk` resolve through the default registry.
-# Schema: pyrlyn/ketch docs/MANIFESTS.md.
+# Schema: pyrlyn/ketch ketch-core/fixtures/rust/MANIFESTS.md.
 
 name = "zbmk"
 source = "github:pyrlyn/zbmk"
@@ -21,4 +22,15 @@ include = [
   "*-linux-x86_64.tar.gz",
   "*-windows-x86_64.zip",
 ]
-exclude = ["*.sha256", "SHA256SUMS"]
+# The same list in every entry with an [asset] table: installers, updaters, formulas, metadata,
+# checksum files and the source tarball.
+exclude = [
+  "*-installer.*",
+  "*-update*",
+  "*.rb",
+  "*.json",
+  "*.sha256",
+  "SHA256SUMS",
+  "sha256.sum",
+  "source.tar.gz",
+]

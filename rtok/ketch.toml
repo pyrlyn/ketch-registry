@@ -1,29 +1,40 @@
-# The token CLI as a package manager package.
+#:schema https://raw.githubusercontent.com/pyrlyn/ketch/main/ketch-core/fixtures/rust/manifest.schema.json
+# rtok as a ketch package.
 #
 # Inference from github:pyrlyn/rtok already works; this file is what
-# `the package manager push` sends to the registry and what docs / `the package manager info` show.
-# Schema: pyrlyn/ketch docs/MANIFESTS.md.
+# `ketch registry push` sends to the registry and what docs / `ketch info rtok` show.
+# Schema: pyrlyn/ketch ketch-core/fixtures/rust/MANIFESTS.md.
 
 name = "rtok"
 source = "github:pyrlyn/rtok"
 description = "Reduce the context AI coding agents must carry"
 homepage = "https://github.com/pyrlyn/rtok"
 
-# Only the CLI. The release zip also ships `plugins/` for `the token CLI agent setup`;
+# Only the CLI. The release zip also ships `plugins/` for `rtok agent setup`;
 # without an explicit `bin`, Windows auto-discovery treats
 # `plugins/cursor/scripts/mcp.cmd` (and `mcp.sh`) as installable binaries and
-# copies them into `~/.pkgmgr/bin`, which then breaks upgrades.
-# Path glob matches the token CLI (Unix) and `the token CLI.exe` (Windows).
+# copies them into `~/.ketch/bin`, which then breaks upgrades.
+# Path glob matches `rtok` (Unix) and `rtok.exe` (Windows).
 bin = [{ path = "rtok*", name = "rtok" }]
 
 # Prefer the Kotlin/Native platform archives current releases publish
 # (`rtok-<tag>-macosArm64.tar.gz`, `rtok-<tag>-linuxX64.tar.gz`). ketch 0.0.3
-# scores those packed names as macos-arm64 and linux-x64. Skip self-updater
-# sidecars, the source tarball and checksum lists so scoring cannot pick
-# those by mistake. No Windows asset has been published on v0.18.0-alpha.1–4.
+# scores those packed names as macos-arm64 and linux-x64. No Windows asset has
+# been published on v0.18.0-alpha.1–4.
 [asset]
 include = [
   "*-macosArm64.tar.gz",
   "*-linuxX64.tar.gz",
 ]
-exclude = ["*-update*", "source.tar.gz", "SHA256SUMS", "*.sha256"]
+# The same list in every entry with an [asset] table: installers, updaters, formulas, metadata,
+# checksum files and the source tarball.
+exclude = [
+  "*-installer.*",
+  "*-update*",
+  "*.rb",
+  "*.json",
+  "*.sha256",
+  "SHA256SUMS",
+  "sha256.sum",
+  "source.tar.gz",
+]
