@@ -36,6 +36,7 @@ Only `owner/repo` is accepted.
 Send a pull request that adds `<name>/ketch.toml`:
 
 ```toml
+#:schema https://raw.githubusercontent.com/pyrlyn/ketch/main/ketch-core/fixtures/rust/manifest.schema.json
 source      = "github:BurntSushi/ripgrep"
 description = "Recursively search directories for a regex pattern"
 homepage    = "https://github.com/BurntSushi/ripgrep"
@@ -45,6 +46,9 @@ provides    = ["rg"]
 
 - `source` is the only required key.
 - `name` may be given, but it must equal the folder name.
+- The `#:schema` comment on the first line lets an editor complete and check the keys. It is on every
+  entry.
+- An entry with an `[asset]` table carries the common `exclude` list; see [[Packages#Common exclude list]].
 - The folder must sit at the top level of the repository.
 
 [[Packages]] shows what the existing entries set and why.

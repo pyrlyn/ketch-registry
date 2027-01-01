@@ -1,8 +1,10 @@
-# Mailune, as a package manager package.
+#:schema https://raw.githubusercontent.com/pyrlyn/ketch/main/ketch-core/fixtures/rust/manifest.schema.json
+# Mailune as a ketch package.
 #
 # macOS arm64 only. The payload is the Mailune.app bundle inside the DMG the
 # release attaches as `Mailune-<version>.dmg`; its name carries no
-# architecture. There is no Intel asset. Schema: pyrlyn/ketch docs/MANIFESTS.md.
+# architecture. There is no Intel asset.
+# Schema: pyrlyn/ketch ketch-core/fixtures/rust/MANIFESTS.md.
 
 name = "mailune"
 source = "github:pyrlyn/mailune"
@@ -12,7 +14,19 @@ kind = "app"
 
 [asset]
 include = ["*.dmg"]
-exclude = ["*x86_64*", "*intel*", "*.sha256"]
+# Intel images first, then the same list as in every entry with an [asset] table.
+exclude = [
+  "*x86_64*",
+  "*intel*",
+  "*-installer.*",
+  "*-update*",
+  "*.rb",
+  "*.json",
+  "*.sha256",
+  "SHA256SUMS",
+  "sha256.sum",
+  "source.tar.gz",
+]
 
 [asset.target]
 "macos-aarch64" = "*.dmg"

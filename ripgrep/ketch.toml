@@ -1,5 +1,13 @@
+#:schema https://raw.githubusercontent.com/pyrlyn/ketch/main/ketch-core/fixtures/rust/manifest.schema.json
 source      = "github:BurntSushi/ripgrep"
 description = "Recursively search directories for a regex pattern"
 homepage    = "https://github.com/BurntSushi/ripgrep"
 bin         = [{ name = "rg" }]
 provides    = ["rg"]
+extra_paths = [
+  "complete/_rg",
+  "complete/_rg.ps1",
+  "complete/rg.bash",
+  "complete/rg.fish",
+  "doc/rg.1",
+]
