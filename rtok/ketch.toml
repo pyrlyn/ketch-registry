@@ -18,13 +18,14 @@ homepage = "https://github.com/pyrlyn/rtok"
 bin = [{ path = "rtok*", name = "rtok" }]
 
 # Prefer the Kotlin/Native platform archives current releases publish
-# (`rtok-<tag>-macosArm64.tar.gz`, `rtok-<tag>-linuxX64.tar.gz`). ketch 0.0.3
-# scores those packed names as macos-arm64 and linux-x64. No Windows asset has
-# been published on v0.18.0-alpha.1–4.
+# (`rtok-<tag>-macosArm64.tar.gz`, `rtok-<tag>-linuxX64.tar.gz`,
+# `rtok-<tag>-mingwX64.tar.gz`). ketch reads those packed names as macos-arm64,
+# linux-x64 and windows-x64.
 [asset]
 include = [
   "*-macosArm64.tar.gz",
   "*-linuxX64.tar.gz",
+  "*-mingwX64.tar.gz",
 ]
 # The same list in every entry with an [asset] table: installers, updaters, formulas, metadata,
 # checksum files and the source tarball.

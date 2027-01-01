@@ -125,7 +125,8 @@ The keys are described in
 - `bin` uses the path glob `rtok*` and the name `rtok`, so only the CLI is linked. The manifest
   comment gives the reason: the release archive also ships a `plugins/` folder whose scripts would
   otherwise be discovered as binaries on Windows.
-- Selects `*-macosArm64.tar.gz` and `*-linuxX64.tar.gz`.
+- Selects `*-macosArm64.tar.gz`, `*-linuxX64.tar.gz` and `*-mingwX64.tar.gz`, the Windows x64
+  archive. Windows on arm64 finds no asset, because ketch does not use an x64 build there.
 
 ## runa
 
@@ -145,9 +146,9 @@ The keys are described in
 - Provides the name `dunnage`, the project's name before v0.1.0.
 - Selects `*-apple-darwin.tar.xz`, `*-linux-gnu.tar.xz` and `*-pc-windows-msvc.zip`.
 
-> [!warning]
-> The entry has no `bin` key. [plan.md](../plan.md) task T1 records that the installed command is
-> named `dunnage`, not `swarfr`.
+> [!note]
+> The entry has no `bin` key and needs none: from v0.1.1 on, the archives hold one executable, named
+> `swarfr`. The v0.1.0 archives hold `dunnage`, so `ketch install swarfr@0.1.0` links that name.
 
 ## zbmk
 
